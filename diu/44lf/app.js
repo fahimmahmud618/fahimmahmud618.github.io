@@ -3,7 +3,7 @@
 // ============================================================
 const T = (name, children = []) => ({ name, children });
 const CONFIG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyF1haDRGP5Eh-ISeM0oIw3g2NDnbOj-74gndb6I-qpq28Ec9rkuRmheKb2uPwWNHfX/exec",
+  SCRIPT_URL: "https://script.google.com/a/macros/iit.du.ac.bd/s/AKfycby5gfOYEkDgsCDNDKb-zkmpaVKtNe99BJk5Wggs6Vxr-Ve_9aKoWizkOJRTaOxeVkpNsg/exec",
   EXAM_TITLE: "Linux Commands & Shell Scripting Lab Exam",
   DURATION_MIN: 60,
   KNOWLEDGE_COUNT: 5,
