@@ -46,7 +46,7 @@ const CONFIG = {
           q: "Suppose your terminal is opened in the Desktop folder. An empty folder named temp exists inside bin, and a non-empty folder named archive (containing error.log) exists inside logs. Delete both temp and archive using appropriate commands and explain why rmdir cannot be used for both." },
         { cwd: "~/Documents/logs/bin",
           q: "Suppose your terminal is opened in the bin folder. Create two empty files named app.py and test.py inside src using a single touch command. Then check the file permissions of all files inside src." },
-        { cwd: "~/Documents/dev", files: { "Documents/logs/src/config.cfg": "debug=true\n" },
+        { cwd: "~/Documents/dev", gone: ["Documents/ops"], files: { "Documents/logs/src/config.cfg": "debug=true\n" },
           q: "Suppose your terminal is opened in the dev folder. Rename the ops folder (located under Documents) to operations, and simultaneously move config.cfg from src into this newly renamed operations folder." },
         { cwd: "~/Documents/logs/archive", files: { "Documents/readme.txt": "Documents folder\n" },
           q: "Suppose your terminal is opened in the archive folder. Navigate back to your Home (~) directory using the shortest possible cd command, and then list only the directories inside Documents with human-readable file sizes." }
@@ -81,7 +81,7 @@ const CONFIG = {
           q: "Suppose your terminal is opened in the media folder. A file named syllabus.pdf exists in the cse folder. Copy syllabus.pdf into the iso folder. Then move the copied file from iso to the backup folder and rename it course_outline.pdf." },
         { cwd: "~/Documents/courses",
           q: "Suppose your terminal is opened in the courses folder. Jump directly to the audio folder using a single relative path, and once inside, create three empty files named a1.wav, a2.wav, and a3.wav at once." },
-        { cwd: "~/Desktop", files: { "Downloads/media/audio/track1.mp3": "audio data\n" },
+        { cwd: "~/Desktop", gone: ["Downloads/iso"], files: { "Downloads/media/audio/track1.mp3": "audio data\n" },
           q: "Suppose your terminal is opened in the Desktop folder. Rename the iso folder (inside Downloads) to images, and move track1.mp3 from audio into images." },
         { cwd: "~/Documents/courses/cse", files: { "Documents/courses/cse/syllabus.pdf": "Syllabus\n" },
           q: "Suppose your terminal is opened in the cse folder. Remove write permission for the group and others from syllabus.pdf using symbolic mode (for example, g-w,o-w), and verify the updated permissions using ls." }
@@ -364,6 +364,20 @@ class Term {
     }
     this.fs.clock = T0;
     if (spec.cwd) this.cwd = normPath(spec.cwd, HOME);
+  }
+  // Continue in the same file system for the next question: create only what is missing, never overwrite.
+  seed(spec) {
+    const keep = this.fs.clock;
+    this.fs.clock = T0 - 86400000;
+    for (const d of spec.dirs || []) this.mkdirp(joinp(HOME, d));
+    for (const [p, content] of Object.entries(spec.files || {})) {
+      const abs = joinp(HOME, p);
+      if (this.fs.get(abs)) continue;
+      this.mkdirp(dirname(abs)).kids.set(basename(abs), this.fs.file(content));
+    }
+    this.fs.clock = Math.max(keep, this.fs.clock);
+    if (spec.cwd) this.cwd = normPath(spec.cwd, HOME);
+    this.oldpwd = null; this.hist = []; this.status = 0;
   }
   shown() { return this.cwd === HOME ? "~" : this.cwd.startsWith(HOME + "/") ? "~" + this.cwd.slice(HOME.length) : this.cwd; }
   prompt() { return "student@linux:" + this.shown() + "$ "; }
@@ -2156,10 +2170,19 @@ BashRunner.prototype.builtin.type = function (args, c) { for (const a of args) c
     (function w(n, p) { for (const k of n.c || []) { if (k.file) continue; const q = p ? p + "/" + k.n : k.n; out.push(q); w(k, q); } })(tree, "");
     return out;
   }
-  function buildSpec(setKey, q) {
-    const tree = CONFIG.SETS[setKey].tree;
-    const dirs = q.empty ? tree.c.map((x) => x.n) : treeDirs(tree);
-    return { dirs: dirs.concat(q.dirs || []), files: q.files || {}, cwd: q.cwd };
+  // One shared file system for the whole Linux section. At the start of question i the terminal
+  // opens in that question's folder and anything the question needs that is missing is re-created
+  // (so a deleted/skipped step in an earlier question can never block a later one).
+  function buildSpec(setKey, i) {
+    const set = CONFIG.SETS[setKey], q = set.linux[i];
+    const gone = [];
+    for (let k = 0; k < i; k++) (set.linux[k].gone || []).forEach((g) => gone.push(g));
+    const ok = (p) => !gone.some((g) => p === g || p.startsWith(g + "/"));
+    let dirs = q.empty ? set.tree.c.map((x) => x.n) : treeDirs(set.tree);
+    dirs = dirs.concat(q.dirs || []).filter(ok);
+    const files = {};
+    for (const [p, c] of Object.entries(q.files || {})) if (ok(p)) files[p] = c;
+    return { dirs, files, cwd: q.cwd };
   }
 
   // ---------- login ----------
@@ -2317,7 +2340,7 @@ BashRunner.prototype.builtin.type = function (args, c) { for (const a of args) c
     box.innerHTML = "";
     box.append(el("div", "ttitle", "Directory Tree for " + set.label));
     const g = el("div", "tsvg"); g.innerHTML = treeSvg(set.tree); box.append(g);
-    box.append(el("div", "tnote", "Each question has its own practice terminal. It opens in the folder named in the question, so type your commands there like on a real Linux machine."));
+    box.append(el("div", "tnote", "All questions share one practice file system, so folders you create in an earlier question stay for the later ones. The terminal opens in the folder named in each question."));
     showLinuxQ(lxCur);
   }
   function showLinuxQ(i) {
@@ -2373,7 +2396,7 @@ BashRunner.prototype.builtin.type = function (args, c) { for (const a of args) c
 
   async function mountTerminal(host, qi, token) {
     const set = S(), q = set.linux[qi], st = state.linux[qi];
-    const term = new Term(buildSpec(state.set, q));
+    const term = new Term(buildSpec(state.set, 0));
     host.innerHTML = '<div class="term"><div class="tout"></div><div class="tline"><span class="tprompt"></span><input class="tin" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="terminal input"></div></div>';
     const box = $(".term", host), out = $(".tout", box), input = $(".tin", box), pr = $(".tline .tprompt", box);
     const scroll = () => { box.scrollTop = box.scrollHeight; };
@@ -2389,7 +2412,17 @@ BashRunner.prototype.builtin.type = function (args, c) { for (const a of args) c
         out.append(d);
       }
     };
-    // replay everything the student typed before (rebuilds folders, files and the screen)
+    // rebuild the shared file system: replay (silently) what was typed in the earlier questions
+    for (let k = 0; k < qi; k++) {
+      if (k > 0) term.seed(buildSpec(state.set, k));
+      for (const e of state.linux[k].log) {
+        if (token !== lxToken) return;
+        term.hooks.nano = async () => e.nano || { saved: false };
+        try { await term.exec(e.c); } catch (er) {}
+      }
+    }
+    if (qi > 0) term.seed(buildSpec(state.set, qi));
+    // replay everything typed in THIS question (rebuilds the screen)
     for (const e of st.log) {
       if (token !== lxToken) return;
       addLine(term.prompt(), e.c);
