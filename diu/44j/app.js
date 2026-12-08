@@ -10,7 +10,7 @@ const CONFIG = {
   // Paste the Web App URL you get after deploying Code.gs
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyMFMLeLh76pBwvaTFbmdanUhjyUggixv2vwrnZzAyH77wsxuk_mWcvOoq6adbsSuQ/exec",
 
-  EXAM_TITLE: "Linux Commands & Shell Scripting Lab",
+  EXAM_TITLE: "Daffodil International University, Department of Software Engineering. Lab Final Exam for 44J: Operating Systen and System Programming Lab",
   DURATION_MIN: 60,   // exam time in minutes
   VIVA_COUNT: 5,      // random knowledge-test questions per student
 
