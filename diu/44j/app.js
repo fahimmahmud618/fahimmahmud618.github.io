@@ -8,7 +8,7 @@ const F = (n) => ({ n, file: true });
 
 const CONFIG = {
   // Paste the Web App URL you get after deploying Code.gs
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyF1haDRGP5Eh-ISeM0oIw3g2NDnbOj-74gndb6I-qpq28Ec9rkuRmheKb2uPwWNHfX/exec",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyMFMLeLh76pBwvaTFbmdanUhjyUggixv2vwrnZzAyH77wsxuk_mWcvOoq6adbsSuQ/exec",
 
   EXAM_TITLE: "Linux Commands & Shell Scripting Lab",
   DURATION_MIN: 60,   // exam time in minutes
