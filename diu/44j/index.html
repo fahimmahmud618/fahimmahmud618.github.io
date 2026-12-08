@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#334155"><title>Linux Commands & Shell Scripting Lab Exam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="neutral">
+<header class="topbar" id="topbar" hidden>
+<div class="who"><b id="who-name"></b> · ID <span id="who-id"></span> · <span class="badge" id="who-set"></span></div>
+<div class="right"><span id="saveStatus"></span><span id="timer" class="timer"></span></div>
+</header>
+<main class="card narrow" id="page-login">
+<div class="eyebrow">LAB EXAMINATION</div><h1 id="title"></h1>
+<p class="muted">Enter your details and the passcode given by your teacher.</p>
+<form id="loginForm" autocomplete="off">
+<label for="name">Name</label><input type="text" id="name" required>
+<label for="sid">Student ID</label><input type="text" id="sid" required>
+<label for="col">Column no.</label><input type="number" id="col" min="1" step="1" required>
+<label for="pass">Passcode</label><input type="password" id="pass" required>
+<button type="submit" id="loginBtn">Start Exam</button><div class="error" id="loginErr"></div>
+</form></main>
+<main class="card" id="page-menu" hidden>
+<div class="eyebrow">EXAM DASHBOARD</div><h2>Exam Menu</h2>
+<p class="muted">Complete all three sections. Your progress is saved automatically.</p>
+<a class="menu-item linux-menu" href="#linux"><span class="menu-number">01</span><span><b>Linux Command</b><small id="linuxInfo">10 questions · Part A</small></span><span class="menu-arrow">›</span></a>
+<a class="menu-item shell-menu" href="#shell"><span class="menu-number">02</span><span><b>Shell Scripting</b><small id="shellInfo">2 questions · Part B</small></span><span class="menu-arrow">›</span></a>
+<a class="menu-item knowledge-menu" href="#knowledge"><span class="menu-number">03</span><span><b>Knowledge Test</b><small id="knowledgeInfo">5 random questions</small></span><span class="menu-arrow">›</span></a>
+<button id="submitBtn" class="danger">Submit Exam Paper</button><div id="msg"></div><button class="ghost" id="exitBtn">Exit (log out on this device)</button>
+</main>
+<main class="card wide" id="page-linux" hidden>
+<div class="section-heading"><div><div class="eyebrow">PART A</div><h2>Linux Command</h2></div><span class="section-tag">10 Questions</span></div>
+<div class="tree-panel" id="treeBox"></div>
+<div class="chips" id="lxChips"></div>
+<div id="lxQ" class="question-card"></div>
+<div class="navrow"><button type="button" class="ghost" id="lxPrev">‹ Previous</button><button type="button" class="ghost" id="lxNext">Next ›</button></div>
+<a class="btn ghost" href="#menu">Back to Menu</a>
+</main>
+<main class="card wide" id="page-shell" hidden>
+<div class="section-heading"><div><div class="eyebrow">PART B</div><h2>Shell Scripting</h2></div><span class="section-tag">2 Questions</span></div>
+<p class="muted">Write your Bash script in the editor, then run it. When the script requests input, enter the values in the prompts.</p>
+<div class="chips" id="shChips"></div>
+<div id="shQ" class="question-card"></div><a class="btn ghost" href="#menu">Back to Menu</a>
+</main>
+<main class="card" id="page-knowledge" hidden>
+<div class="section-heading"><div><div class="eyebrow">PART C</div><h2>Knowledge Test</h2></div><span class="section-tag">5 Random Questions</span></div>
+<p class="muted">Answer each question in the chat. The next question appears after you send your answer.</p>
+<div id="knowledgeChat"></div>
+<div id="knowledgeComposer" class="composer"><textarea id="knowledgeInput" placeholder="Type your answer… (Enter to send)"></textarea><button id="knowledgeSend">Send</button></div>
+<a class="btn ghost" href="#menu">Back to Menu</a>
+</main><!-- nano editor window (opens when a student types: nano filename) -->
+<div id="nanoModal" class="modal" hidden>
+  <div class="nano">
+    <div class="nbar" id="nanoTitle"></div>
+    <textarea id="nanoText" spellcheck="false"></textarea>
+    <div class="nmsg" id="nanoMsg"></div>
+    <div class="nask" id="nanoAsk" hidden>Save modified buffer?
+      <button type="button" id="nanoYes">Yes</button><button type="button" id="nanoNo">No</button><button type="button" id="nanoCancel">Cancel</button>
+    </div>
+    <div class="nfoot"><span>^O Write Out &nbsp; ^X Exit</span>
+      <button type="button" id="nanoSave">Save (Ctrl+O)</button><button type="button" id="nanoExit">Exit (Ctrl+X)</button></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body></html>
