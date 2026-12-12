@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#334155">
+<title>Python Programming Lab Assessment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="neutral">
+<header class="topbar" id="topbar" hidden>
+  <div class="who"><b id="who-name"></b> · ID <span id="who-id"></span> · <span class="badge" id="who-set"></span></div>
+  <div class="right"><span id="saveStatus"></span><span id="timer" class="timer"></span></div>
+</header>
+<main class="card narrow" id="page-login">
+  <div class="eyebrow">LAB EXAMINATION</div><h1 id="title"></h1>
+  <p class="muted">Enter your details and the passcode provided by your teacher.</p>
+  <form id="loginForm" autocomplete="off">
+    <label for="name">Student name</label><input type="text" id="name" required>
+    <label for="sid">Student ID</label><input type="text" id="sid" required>
+    <label for="col">Column number</label><input type="number" id="col" min="1" step="1" required>
+    <label for="pass">Passcode</label><input type="password" id="pass" required>
+    <button type="submit" id="loginBtn">Start Exam</button><div class="error" id="loginErr"></div>
+  </form>
+  <p class="hint">Odd column numbers receive Set Green. Even column numbers receive Set Pink.</p>
+</main>
+<main class="card" id="page-menu" hidden>
+  <div class="eyebrow">EXAM DASHBOARD</div><h2>Exam Menu</h2>
+  <p class="muted">Complete all three sections. Your answers are saved automatically.</p>
+  <a class="menu-item coding-menu" href="#coding"><span class="menu-number">01</span><span><b>Python Coding Tasks</b><small id="codingInfo">15 questions</small></span><span class="menu-arrow">›</span></a>
+  <a class="menu-item correction-menu" href="#correction"><span class="menu-number">02</span><span><b>Code Correction</b><small id="correctionInfo">10 questions</small></span><span class="menu-arrow">›</span></a>
+  <a class="menu-item knowledge-menu" href="#knowledge"><span class="menu-number">03</span><span><b>Python Viva</b><small id="knowledgeInfo">5 random questions</small></span><span class="menu-arrow">›</span></a>
+  <button id="submitBtn" class="danger">Submit Exam Paper</button><div id="msg" class="message"></div>
+  <button class="ghost" id="exitBtn">Exit (log out on this device)</button>
+</main>
+<main class="card wide" id="page-coding" hidden>
+  <div class="section-heading"><div><div class="eyebrow">SECTION A</div><h2>Python Coding Tasks</h2></div><span class="section-tag">15 Questions</span></div>
+  <p class="muted">Write a Python solution for each scenario. Use the question numbers to move between tasks.</p>
+  <div class="chips" id="codingChips"></div><div id="codingQ" class="question-card"></div>
+  <a class="btn ghost" href="#menu">Back to Menu</a>
+</main>
+<main class="card wide" id="page-correction" hidden>
+  <div class="section-heading"><div><div class="eyebrow">SECTION B</div><h2>Code Correction</h2></div><span class="section-tag">10 Questions</span></div>
+  <p class="muted">Identify the defect(s), then write the corrected Python code.</p>
+  <div class="chips" id="correctionChips"></div><div id="correctionQ" class="question-card"></div>
+  <a class="btn ghost" href="#menu">Back to Menu</a>
+</main>
+<main class="card" id="page-knowledge" hidden>
+  <div class="section-heading"><div><div class="eyebrow">SECTION C</div><h2>Python Viva</h2></div><span class="section-tag">5 Random Questions</span></div>
+  <p class="muted">Answer each question in the chat. The next question appears after you send your answer.</p>
+  <div id="knowledgeChat" class="chat"></div>
+  <div id="knowledgeComposer" class="composer"><textarea id="knowledgeInput" placeholder="Type your answer… (Enter to send)"></textarea><button id="knowledgeSend">Send</button></div>
+  <a class="btn ghost" href="#menu">Back to Menu</a>
+</main>
+<script src="app.js"></script>
+</body></html>
