@@ -119,7 +119,7 @@
  // Python Programming Lab Assessment
 // Student set assignment: odd column = Set Green; even column = Set Pink.
 const CONFIG = {
-  "SCRIPT_URL": "https://script.google.com/macros/s/AKfycbyMFMLeLh76pBwvaTFbmdanUhjyUggixv2vwrnZzAyH77wsxuk_mWcvOoq6adbsSuQ/exec",
+  "SCRIPT_URL": "https://script.google.com/macros/s/AKfycbxsD32SVNJsnTGClMXeCyuzfLTmZv7zea06tTxaxgVstphqJuVu1FfughpMsobhubfj/exec",
   "EXAM_TITLE": "Python Programming Lab Assessment",
   "DURATION_MIN": 60,
   "VIVA_COUNT": 5,
