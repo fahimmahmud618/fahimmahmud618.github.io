@@ -1,122 +1,4 @@
-        [
-          "Code Block Indentation",
-          "Check if n is even and print \"Even\" or \"Odd\".",
-          "n = 7\nif n % 2 == 0:\nprint(\"Even\")\nelse:\nprint(\"Odd\")"
-        ],
-        [
-          "Updating Loop Variable",
-          "Print \"Hi\" 3 times using a while loop.",
-          "step = 1\nwhile step <= 3:\n    print(\"Hi\")"
-        ],
-        [
-          "Stopping Condition",
-          "Loop from 1 to 8 and stop when the number reaches 5.",
-          "for num in range(1, 9):\n    if num = 5:\n        break\n    print(num)"
-        ],
-        [
-          "Reversing Text",
-          "Print \"Code\" in reverse.",
-          "text = \"Code\"\nprint(text[::-0])"
-        ],
-        [
-          "Single-Item Tuple",
-          "Create a single-element tuple holding \"mango\" and print its type.",
-          "item = (\"mango\")\nprint(type(item))"
-        ],
-        [
-          "Updating & Removing Dictionary Items",
-          "Set \"pen\" to 12 and remove \"ruler\" from bag.",
-          "bag = {\"pen\": 4, \"ruler\": 1}\nbag[\"pen\"] == 12\nbag.remove(\"ruler\")\nprint(bag)"
-        ],
-        [
-          "N-Queen Diagonal Check",
-          "Check if two queens at column 1 (row r1 = 2) and column 3 (row r3 = 0) attack diagonally.",
-          "r1 = 2\nr3 = 0\nif r1 - r3 == 1 - 3:\n    print(\"Diagonal attack\")"
-        ]
-      ]
-    }
-  },
-  "VIVA_POOL": [
-    "What is Python, and why do we use the print() function?",
-    "What are the basic data types in Python like int, float, str, and bool?",
-    "How do you check the data type of a value using type()?",
-    "Is it correct to write \"Alice\" = name? Why or why not?",
-    "Do you agree that a variable can store 10 first and then \"ten\" later?",
-    "What are two simple rules for naming a variable in Python?",
-    "Why can't you use a Python keyword like if, for, or while as a variable name?",
-    "What is None in Python?",
-    "What is the output of print(+5) and print(-5)?",
-    "What is the difference between 5 / 2 and 5 // 2?",
-    "What is the output of print(10 // 3) and print(10 % 3)?",
-    "What does the % (modulus) operator give you?",
-    "What is the output of print(2 ** 3)?",
-    "What is the difference between -3 ** 2 and (-3) ** 2? What do they print?",
-    "What is the difference between = and ==?",
-    "What does x += 5 mean in short?",
-    "What is the output of print(3 in [1, 2, 3, 4])?",
-    "What is the output of print(9 not in [1, 2, 3, 4])?",
-    "What is the output of print(True and False) and print(True or False)?",
-    "What is the output of print(not True)?",
-    "What is the output of print(2 + 3 * 4)?",
-    "Why does input() return a string even when you type a number like 25?",
-    "How do you convert user input into an integer or a float?",
-    "What happens if you run int(\"abc\") or int(\"12.5\")?",
-    "What is the output of print(int(7.9)) and print(float(7))?",
-    "Why is indentation important in Python?",
-    "What happens in an if statement with no else when the condition is False?",
-    "Why might if-elif-else be easier to read than many nested if statements?",
-    "In an if-elif-else statement, how many blocks run when a condition is matched?",
-    "When is a for loop a good choice, and when is a while loop used?",
-    "What is an infinite loop?",
-    "What does break do inside a loop?",
-    "What does continue do inside a loop?",
-    "Is it correct to put continue before updating the counter in a while loop? Why?",
-    "What numbers does range(4) generate?",
-    "What is the output of for i in range(1, 4): print(i)?",
-    "What is the difference between positive indexing (starting at 0) and negative indexing (starting at -1) in a string?",
-    "What error do you get if you use a string index that is out of range?",
-    "What is the output of s = \"Python\"; print(s[0:2]) and print(s[-1])?",
-    "What does it mean that a string cannot be changed (s[0] = \"J\" gives an error)?",
-    "What do lower(), upper(), strip(), and replace() do on a string?",
-    "What do ord() and chr() do?",
-    "What is the main difference between a list [...] and a tuple (...)?",
-    "What do append(), remove(), sort(), and reverse() do on a list?",
-    "Why do you need a comma in (\"apple\",) to make a one-item tuple?",
-    "How can you change a value in a tuple if tuples cannot be changed directly?",
-    "What is tuple unpacking? Give a quick example.",
-    "What is a dictionary, and what does get() do if a key is not found?",
-    "How do you get all keys and values from a dictionary using items()?",
-    "In a simple genetic algorithm, what does crossover do between two parents, and what does a fitness score measure?"
-  ]
-};
-(() => {
-  "use strict";
-  const KEY="python_exam_state_v1", VER=1, PAGES=["login","menu","coding","correction","knowledge"];
-  let state=null, unsynced=false, saving=false, saveTimer=null, submitting=false, timeUpFired=false, sessionStarted=false;
-  let codingIndex=0, correctionIndex=0;
-  const $=(s,r=document)=>r.querySelector(s);
-  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
-  const S=()=>CONFIG.SETS[state.set];
-  async function api(payload){
-    let res;try{res=await fetch(CONFIG.SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});}
-    catch(e){throw Error("Cannot reach the exam server. Check the internet connection.");}
-    const txt=await res.text();try{return JSON.parse(txt);}catch(e){throw Error("The server response was invalid. Ask the teacher to check the Apps Script deployment.");}
-  }
-  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-  function payloadState(){return {v:VER,coding:state.coding,correction:state.correction,viva:state.viva,submittedAt:state.submittedAt,edited:state.edited};}
-  function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-  function setStatus(t){$("#saveStatus").textContent=t;}
-  function remainingMs(){return state.startTime+CONFIG.DURATION_MIN*60000-(Date.now()+state.offset);}
-  function locked(){return state&&remainingMs()<=0;}
-  function fmt(ms){const n=Math.max(0,Math.floor(ms/1000)),h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60,p=x=>String(x).padStart(2,"0");return(h?p(h)+":":"")+p(m)+":"+p(s);}
-  function change(){state.edited=true;persist();unsynced=true;setStatus("Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(sync,1000);}
-  async function sync(){
-    if(!state||!unsynced||saving)return;saving=true;unsynced=false;
-    try{const r=await api({action:"save",id:state.id,passcode:state.passcode,state:payloadState()});if(!r.ok)throw Error(r.error);setStatus("Saved ✓");}
-    catch(e){unsynced=true;setStatus("Not saved — retrying…");}finally{saving=false;}
-  }
-
- // Python Programming Lab Assessment
+// Python Programming Lab Assessment
 // Student set assignment: odd column = Set Green; even column = Set Pink.
 const CONFIG = {
   "SCRIPT_URL": "https://script.google.com/macros/s/AKfycbxsD32SVNJsnTGClMXeCyuzfLTmZv7zea06tTxaxgVstphqJuVu1FfughpMsobhubfj/exec",
@@ -179,7 +61,95 @@ const CONFIG = {
         ["Variable Name Rule", "Fix the variable name to store age 20 and print it.", "2nd_age = 20\nprint(2nd_age)"],
         ["Decimal Input Calculation", "Read an item price as a decimal number and print twice its value.", "price = input(\"Enter price: \")\nprint(price * 2)"],
         ["Logical Condition & Colon", "Check if x is greater than 0 and less than 20, then print \"OK\".", "x = 10\nif x > 0 && x < 20\n    print(\"OK\")"],
-            catch(e){unsynced=true;setStatus("Not saved — retrying…");}finally{saving=false;}
+        ["Code Block Indentation", "Check if n is even and print \"Even\" or \"Odd\".", "n = 7\nif n % 2 == 0:\nprint(\"Even\")\nelse:\nprint(\"Odd\")"],
+        ["Updating Loop Variable", "Print \"Hi\" 3 times using a while loop.", "step = 1\nwhile step <= 3:\n    print(\"Hi\")"],
+        ["Stopping Condition", "Loop from 1 to 8 and stop when the number reaches 5.", "for num in range(1, 9):\n    if num = 5:\n        break\n    print(num)"],
+        ["Reversing Text", "Print \"Code\" in reverse.", "text = \"Code\"\nprint(text[::-0])"],
+        ["Single-Item Tuple", "Create a single-element tuple holding \"mango\" and print its type.", "item = (\"mango\")\nprint(type(item))"],
+        ["Updating & Removing Dictionary Items", "Set \"pen\" to 12 and remove \"ruler\" from bag.", "bag = {\"pen\": 4, \"ruler\": 1}\nbag[\"pen\"] == 12\nbag.remove(\"ruler\")\nprint(bag)"],
+        ["N-Queen Diagonal Check", "Check if two queens at column 1 (row r1 = 2) and column 3 (row r3 = 0) attack diagonally.", "r1 = 2\nr3 = 0\nif r1 - r3 == 1 - 3:\n    print(\"Diagonal attack\")"]
+      ]
+    }
+  },
+  "VIVA_POOL": [
+    "What is Python, and why do we use the print() function?",
+    "What are the basic data types in Python like int, float, str, and bool?",
+    "How do you check the data type of a value using type()?",
+    "Is it correct to write \"Alice\" = name? Why or why not?",
+    "Do you agree that a variable can store 10 first and then \"ten\" later?",
+    "What are two simple rules for naming a variable in Python?",
+    "Why can't you use a Python keyword like if, for, or while as a variable name?",
+    "What is None in Python?",
+    "What is the output of print(+5) and print(-5)?",
+    "What is the difference between 5 / 2 and 5 // 2?",
+    "What is the output of print(10 // 3) and print(10 % 3)?",
+    "What does the % (modulus) operator give you?",
+    "What is the output of print(2 ** 3)?",
+    "What is the difference between -3 ** 2 and (-3) ** 2? What do they print?",
+    "What is the difference between = and ==?",
+    "What does x += 5 mean in short?",
+    "What is the output of print(3 in [1, 2, 3, 4])?",
+    "What is the output of print(9 not in [1, 2, 3, 4])?",
+    "What is the output of print(True and False) and print(True or False)?",
+    "What is the output of print(not True)?",
+    "What is the output of print(2 + 3 * 4)?",
+    "Why does input() return a string even when you type a number like 25?",
+    "How do you convert user input into an integer or a float?",
+    "What happens if you run int(\"abc\") or int(\"12.5\")?",
+    "What is the output of print(int(7.9)) and print(float(7))?",
+    "Why is indentation important in Python?",
+    "What happens in an if statement with no else when the condition is False?",
+    "Why might if-elif-else be easier to read than many nested if statements?",
+    "In an if-elif-else statement, how many blocks run when a condition is matched?",
+    "When is a for loop a good choice, and when is a while loop used?",
+    "What is an infinite loop?",
+    "What does break do inside a loop?",
+    "What does continue do inside a loop?",
+    "Is it correct to put continue before updating the counter in a while loop? Why?",
+    "What numbers does range(4) generate?",
+    "What is the output of for i in range(1, 4): print(i)?",
+    "What is the difference between positive indexing (starting at 0) and negative indexing (starting at -1) in a string?",
+    "What error do you get if you use a string index that is out of range?",
+    "What is the output of s = \"Python\"; print(s[0:2]) and print(s[-1])?",
+    "What does it mean that a string cannot be changed (s[0] = \"J\" gives an error)?",
+    "What do lower(), upper(), strip(), and replace() do on a string?",
+    "What do ord() and chr() do?",
+    "What is the main difference between a list [...] and a tuple (...)?",
+    "What do append(), remove(), sort(), and reverse() do on a list?",
+    "Why do you need a comma in (\"apple\",) to make a one-item tuple?",
+    "How can you change a value in a tuple if tuples cannot be changed directly?",
+    "What is tuple unpacking? Give a quick example.",
+    "What is a dictionary, and what does get() do if a key is not found?",
+    "How do you get all keys and values from a dictionary using items()?",
+    "In a simple genetic algorithm, what does crossover do between two parents, and what does a fitness score measure?"
+  ]
+};
+
+(() => {
+  "use strict";
+  const KEY="python_exam_state_v1", VER=1, PAGES=["login","menu","coding","correction","knowledge"];
+  let state=null, unsynced=false, saving=false, saveTimer=null, submitting=false, timeUpFired=false, sessionStarted=false;
+  let codingIndex=0, correctionIndex=0;
+  const $=(s,r=document)=>r.querySelector(s);
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+  const S=()=>CONFIG.SETS[state.set];
+  async function api(payload){
+    let res;try{res=await fetch(CONFIG.SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});}
+    catch(e){throw Error("Cannot reach the exam server. Check the internet connection.");}
+    const txt=await res.text();try{return JSON.parse(txt);}catch(e){throw Error("The server response was invalid. Ask the teacher to check the Apps Script deployment.");}
+  }
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function payloadState(){return {v:VER,coding:state.coding,correction:state.correction,viva:state.viva,submittedAt:state.submittedAt,edited:state.edited};}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function setStatus(t){$("#saveStatus").textContent=t;}
+  function remainingMs(){return state.startTime+CONFIG.DURATION_MIN*60000-(Date.now()+state.offset);}
+  function locked(){return state&&remainingMs()<=0;}
+  function fmt(ms){const n=Math.max(0,Math.floor(ms/1000)),h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60,p=x=>String(x).padStart(2,"0");return(h?p(h)+":":"")+p(m)+":"+p(s);}
+  function change(){state.edited=true;persist();unsynced=true;setStatus("Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(sync,1000);}
+  async function sync(){
+    if(!state||!unsynced||saving)return;saving=true;unsynced=false;
+    try{const r=await api({action:"save",id:state.id,passcode:state.passcode,state:payloadState()});if(!r.ok)throw Error(r.error);setStatus("Saved ✓");}
+    catch(e){unsynced=true;setStatus("Not saved — retrying…");}finally{saving=false;}
   }
   async function login(name,id,col,pass){
     if(!Number.isInteger(col)||col<1)throw Error("Column number must be a positive whole number.");
