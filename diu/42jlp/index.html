@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SE334 Lab Performance (Set Blue) - Download</title>
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            background: var(--card);
+            max-width: 520px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            background: #eff6ff;
+            color: var(--primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.75rem;
+        }
+
+        .format-selector {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .format-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: var(--muted);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .format-btn.active {
+            background: #eff6ff;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.9rem 1.5rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+        }
+
+        .download-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .download-btn:active {
+            transform: scale(0.99);
+        }
+
+        .secondary-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+
+        .secondary-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="icon-box">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 18 15 15"></polyline>
+        </svg>
+    </div>
+
+    <span class="badge">SE334 • Artificial Intelligence Lab</span>
+    <h1>Lab Performance (Set Blue)</h1>
+    <p>Fall 2026 Question Sheet — Download the document directly to your device to fill in your Python solutions.</p>
+
+    <div class="format-selector" id="formatSelector">
+        <button type="button" class="format-btn active" data-format="docx">Word (.docx)</button>
+        <button type="button" class="format-btn" data-format="pdf">PDF (.pdf)</button>
+    </div>
+
+    <a id="downloadLink" class="download-btn" href="https://docs.google.com/document/d/10KZHfnXckWtGOXekxiZajhQJfcbczio6OvKrkAV--dk/export?format=docx">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="btnText">Download Document (.docx)</span>
+    </a>
+
+    <a class="secondary-link" href="https://docs.google.com/document/d/10KZHfnXckWtGOXekxiZajhQJfcbczio6OvKrkAV--dk/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+        Open in Google Docs &rarr;
+    </a>
+</div>
+
+<script>
+    const docId = "10KZHfnXckWtGOXekxiZajhQJfcbczio6OvKrkAV--dk";
+    const formatButtons = document.querySelectorAll(".format-btn");
+    const downloadLink = document.getElementById("downloadLink");
+    const btnText = document.getElementById("btnText");
+
+    formatButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            formatButtons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const format = btn.getAttribute("data-format");
+            downloadLink.href = `https://docs.google.com/document/d/${docId}/export?format=${format}`;
+            btnText.textContent = `Download Document (.${format})`;
+        });
+    });
+</script>
+
+</body>
+</html>
+2
