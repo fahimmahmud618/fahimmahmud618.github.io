@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operating System and System Programming - Quiz 3 (Set B)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --code-bg: #0f172a;
+            --code-text: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1e40af);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        header h2 {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.92;
+            margin-bottom: 0.85rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .code-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            color: var(--code-text);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #1e293b;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #94a3b8;
+            border-bottom: 1px solid #334155;
+        }
+
+        pre {
+            padding: 1rem;
+            font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .subquestions {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .subq-item {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary-light);
+            padding: 0.9rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .sequence-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.15rem;
+            text-align: center;
+            margin: 1.25rem 0;
+            font-weight: 600;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Daffodil International University</h1>
+        <h2>Department of Software Engineering</h2>
+        <span class="badge">Operating System and System Programming - Quiz 3 (Set B)</span>
+    </header>
+
+    <section class="card">
+        <div class="question-header">
+            <h3 class="question-title">Question 1</h3>
+        </div>
+
+        <p>Consider a multiprogramming system with three shared resources represented by global mutexes: <code>network_socket</code>, <code>cache_buffer</code>, and <code>disk_io</code>. Three threads run concurrently as shown below:</p>
+
+        <div class="code-grid">
+            <div class="code-block">
+                <div class="code-header">/* Thread 1 */</div>
+                <pre>void *syncPackets (void *param)
+{
+mutex_wait(&amp;network_socket);
+mutex_wait(&amp;cache_buffer);
+/* Receive packets and store */
+mutex_signal(&amp;cache_buffer);
+mutex_signal(&amp;network_socket)
+pthread_exit(0);
+;</pre>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">/* Thread 2 */</div>
+                <pre>void *flushLogs (void *param) {
+mutex_wait(&amp;cache_buffer);
+mutex_wait(&amp;disk_io);
+/* Read cache &amp; write to disk */
+mutex_signal(&amp;disk_io);
+mutex_signal(&amp;cache_buffer);
+pthread_exit(0);
+}</pre>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">/* Thread 3*/</div>
+                <pre>void *uploadBackup(void
+*param) {
+mutex_wait(&amp;disk_io);
+mutex_wait(&amp;network_socket);
+/* Read disk &amp; send network */
+mutex_signal(&amp;network_socket);
+mutex_signal(&amp;disk_io);
+pthread_exit(0);
+
+}</pre>
+            </div>
+        </div>
+
+        <div class="subquestions">
+            <div class="subq-item">
+                <strong>a)</strong> Explain when a deadlock can occur in this scenario and illustrate it using a Resource Allocation Graph. [6]
+            </div>
+            <div class="subq-item">
+                <strong>b)</strong> Modify the code so that deadlock is prevented. [4]
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="question-header">
+            <h3 class="question-title">Question 2</h3>
+        </div>
+
+        <p>Suppose a system receives the following sequence of page requests:</p>
+
+        <div class="sequence-box">
+            {5,8,1,5,3,8,6,5,1,8,3,5,6,8,1}
+        </div>
+
+        <p>The system has 4 available memory frames.</p>
+        <p style="margin-top: 0.5rem;">Compare the page fault and hit ratio using the LRU (Least Recently Used) page replacement algorithm. [5]</p>
+    </section>
+</div>
+
+<script>
+    // Ready for any interactive enhancements if needed
+</script>
+
+</body>
+</html>
